@@ -81,10 +81,7 @@ namespace DataBase.User
                     lblAddress.Text = ds.Tables[0].Rows[0]["Address"].ToString();
                 }
 
-                if (!IsPostBack)
-                {
-                    fillCartGrid();
-                }
+                fillCartGrid();
             }
             else
             {

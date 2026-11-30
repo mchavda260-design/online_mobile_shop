@@ -69,9 +69,9 @@ namespace DataBase.Admin
             cmd = new SqlCommand("select count(*) from emp_tbl", con);
             lblEmployeeCount.Text = cmd.ExecuteScalar().ToString();
 
-            // Orders / Cart count
+            // Orders count
             getcon();
-            cmd = new SqlCommand("select count(*) from cart_tbl", con);
+            cmd = new SqlCommand("select count(distinct Order_No) from Order_tbl", con);
             lblOrderCount.Text = cmd.ExecuteScalar().ToString();
         }
 

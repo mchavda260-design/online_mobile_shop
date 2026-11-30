@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="UserDashboard.aspx.cs" Inherits="DataBase.User.UserDashboard" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="UserDashboard.aspx.cs" Inherits="DataBase.User.UserDashboard" %>
 
 <!DOCTYPE html>
 
@@ -16,7 +16,7 @@
             justify-content: center;
             margin-top: 30px;
         }
-        /* Soft glass card on light bg */
+        
         .dash-card {
             background: #ffffff;
             border: 1px solid #e0d9f5;

@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Order details.aspx.cs" Inherits="DataBase.User.Order_details" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Order details.aspx.cs" Inherits="DataBase.User.Order_details" %>
 
 <!DOCTYPE html>
 
@@ -15,7 +15,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Inter', sans-serif; background: #f0f4ff; min-height: 100vh; }
 
-        /* ── Summary Cards ── */
+        
         .od-summary {
             display: flex;
             gap: 20px;
@@ -44,7 +44,7 @@
         }
         .od-stat-label { color: #64748b; font-size: 14px; font-weight: 500; }
 
-        /* ── Page Hero ── */
+        
         .od-hero {
             background: linear-gradient(135deg, #1e40af 0%, #6d28d9 100%);
             border-radius: 18px;
@@ -59,7 +59,7 @@
         .od-hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
         .od-hero p { font-size: 14px; opacity: 0.85; }
 
-        /* ── Table card ── */
+       
         .od-card {
             background: #fff;
             border-radius: 18px;
@@ -69,7 +69,7 @@
             overflow-x: auto;
         }
 
-        /* ── GridView overrides ── */
+        
         .od-grid { width: 100%; border-collapse: collapse; min-width: 700px; }
         .od-grid th {
             background: linear-gradient(135deg, #1e40af, #6d28d9);
@@ -94,7 +94,7 @@
         .od-grid tr:nth-child(even) td { background: #f8faff; }
         .od-grid tr:hover td { background: #eff6ff; transition: background 0.15s; }
 
-        /* Product image in grid */
+       
         .od-grid .prod-img {
             width: 58px; height: 58px;
             border-radius: 10px;
@@ -126,7 +126,7 @@
             font-size: 13px;
         }
 
-        /* ── Total footer bar ── */
+        
         .od-total-bar {
             display: flex;
             justify-content: space-between;
@@ -142,7 +142,7 @@
         .od-total-label { font-size: 16px; font-weight: 600; color: #064e3b; }
         .od-total-amount { font-size: 28px; font-weight: 900; color: #16a34a; }
 
-        /* ── Empty state ── */
+        
         .od-empty {
             text-align: center;
             padding: 60px 20px;
@@ -152,7 +152,7 @@
         .od-empty p { font-size: 17px; font-weight: 600; margin-bottom: 8px; color: #475569; }
         .od-empty span { font-size: 14px; }
 
-        /* ── Back button ── */
+        
         .od-back-btn {
             display: inline-flex;
             align-items: center;
@@ -170,7 +170,7 @@
         }
         .od-back-btn:hover { opacity: 0.9; transform: translateY(-1px); text-decoration: none; color: #fff; }
 
-        /* Welcome chip */
+        
         .od-welcome-chip {
             display: inline-flex;
             align-items: center;
@@ -188,7 +188,7 @@
 <body>
     <form id="form1" runat="server">
 
-        <!-- ─── HEADER / NAV ─── -->
+        <!-- HEADER -->
         <header class="mh-header">
             <nav class="mh-navbar">
                 <a href="../Login.aspx" class="mh-logo">
@@ -206,7 +206,7 @@
             </nav>
         </header>
 
-        <!-- ─── MAIN CONTENT ─── -->
+        <!-- --- MAIN CONTENT --- -->
         <main class="mh-container">
 
             <!-- Welcome chip -->
@@ -244,7 +244,7 @@
                 <div class="od-stat-card">
                     <i class="fa-solid fa-calendar-check" style="color: #7c3aed;"></i>
                     <div class="od-stat-num">
-                        <asp:Label ID="lblLatestDate" runat="server" Text="—"></asp:Label>
+                        <asp:Label ID="lblLatestDate" runat="server" Text="�"></asp:Label>
                     </div>
                     <div class="od-stat-label">Latest Order Date</div>
                 </div>
@@ -316,7 +316,7 @@
                             <ItemTemplate>
                                 <span class="date-cell">
                                     <i class="fa-regular fa-calendar" style="margin-right: 4px;"></i>
-                                    <%# Eval("AddedDate") != DBNull.Value ? Convert.ToDateTime(Eval("AddedDate")).ToString("dd MMM yyyy") : "—" %>
+                                    <%# Eval("AddedDate") != DBNull.Value ? Convert.ToDateTime(Eval("AddedDate")).ToString("dd MMM yyyy") : "�" %>
                                 </span>
                             </ItemTemplate>
                         </asp:TemplateField>
@@ -355,7 +355,7 @@
             </div>
             <!-- /od-card -->
 
-            <!-- ─── USER INFO + BILL SUMMARY ─── -->
+            <!-- --- USER INFO + BILL SUMMARY --- -->
             <div style="display:flex; gap:24px; flex-wrap:wrap; margin-bottom:32px;">
 
                 <!-- User Details Card -->
@@ -367,31 +367,31 @@
                         <tr>
                             <td style="padding:8px 0;color:#64748b;font-weight:600;width:110px;"><i class="fa-solid fa-user" style="margin-right:6px;color:#2563eb;"></i>Name</td>
                             <td style="padding:8px 0;color:#0f172a;font-weight:700;">
-                                <asp:Label ID="lblname" runat="server" Text="—"></asp:Label>
+                                <asp:Label ID="lblname" runat="server" Text="�"></asp:Label>
                             </td>
                         </tr>
                         <tr style="background:#f8faff;">
                             <td style="padding:8px 6px;color:#64748b;font-weight:600;"><i class="fa-solid fa-envelope" style="margin-right:6px;color:#7c3aed;"></i>Email</td>
                             <td style="padding:8px 6px;color:#0f172a;">
-                                <asp:Label ID="lblemail" runat="server" Text="—"></asp:Label>
+                                <asp:Label ID="lblemail" runat="server" Text="�"></asp:Label>
                             </td>
                         </tr>
                         <tr>
                             <td style="padding:8px 0;color:#64748b;font-weight:600;"><i class="fa-solid fa-phone" style="margin-right:6px;color:#16a34a;"></i>Mobile</td>
                             <td style="padding:8px 0;color:#0f172a;">
-                                <asp:Label ID="lblmobile" runat="server" Text="—"></asp:Label>
+                                <asp:Label ID="lblmobile" runat="server" Text="�"></asp:Label>
                             </td>
                         </tr>
                         <tr style="background:#f8faff;">
                             <td style="padding:8px 6px;color:#64748b;font-weight:600;"><i class="fa-solid fa-location-dot" style="margin-right:6px;color:#ef4444;"></i>Address</td>
                             <td style="padding:8px 6px;color:#0f172a;">
-                                <asp:Label ID="lbladdress" runat="server" Text="—"></asp:Label>
+                                <asp:Label ID="lbladdress" runat="server" Text="�"></asp:Label>
                             </td>
                         </tr>
                         <tr>
                             <td style="padding:8px 0;color:#64748b;font-weight:600;"><i class="fa-regular fa-calendar" style="margin-right:6px;color:#f59e0b;"></i>Order Date</td>
                             <td style="padding:8px 0;color:#0f172a;font-weight:700;">
-                                <asp:Label ID="lblorderdate" runat="server" Text="—"></asp:Label>
+                                <asp:Label ID="lblorderdate" runat="server" Text="�"></asp:Label>
                             </td>
                         </tr>
                     </table>
@@ -433,7 +433,7 @@
 
         </main>
 
-        <!-- ─── FOOTER ─── -->
+        <!-- --- FOOTER --- -->
         <footer class="mh-footer">
             &copy; <%: DateTime.Now.Year %> MobileHub Store. All rights reserved.
         </footer>

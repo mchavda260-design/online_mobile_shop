@@ -2,10 +2,9 @@ using System;
 using System.Reflection.Emit;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-// add new namespace for db 
-using System.Data.SqlClient;// for connecting to sql server
-using System.Data; // for dataset
-using System.Configuration;// for connection string
+using System.Data.SqlClient;
+using System.Data; 
+using System.Configuration;
 
 namespace  DataBase.User
 {

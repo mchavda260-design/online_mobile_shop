@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Configuration;// for connection string
-using System.Data; // for dataset
-// add new namespace for db 
-using System.Data.SqlClient;// for connecting to sql server
+using System.Configuration;
+using System.Data; 
+using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -13,10 +12,10 @@ namespace DataBase
 {
     public partial class Login : System.Web.UI.Page
     {
-        SqlConnection con; // for connection
-        SqlDataAdapter da;// for container
-        DataSet ds;//for select
-        SqlCommand cmd;// inmsert , update , delete
+        SqlConnection con;
+        SqlDataAdapter da;
+        DataSet ds;
+        SqlCommand cmd;
 
         string nm;
         int i;

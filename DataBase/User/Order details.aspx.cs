@@ -31,7 +31,7 @@ namespace DataBase.User
             {
                 Getcon();
 
-                // Get user info from emp_tbl (notes: select * from emp_tbl where Email = Session["admin"] + '' + '')
+                
                 da = new SqlDataAdapter("select * from emp_tbl where Email = '" +
                     Session["Admin"].ToString() + "'", con);
                 ds = new DataSet();
@@ -44,7 +44,7 @@ namespace DataBase.User
 
                     lblWelcome.Text = "Welcome, " + nm + "  ✔";
 
-                    // Set user labels
+                    
                     lblname.Text = ds.Tables[0].Rows[0]["Name"].ToString();
                     lblmobile.Text = ds.Tables[0].Rows[0]["Mobile"].ToString();
                     lbladdress.Text = ds.Tables[0].Rows[0]["Address"].ToString();
@@ -64,7 +64,7 @@ namespace DataBase.User
         {
             Getcon();
 
-            // Get User Id first
+            
             SqlDataAdapter da2 = new SqlDataAdapter("select * from emp_tbl" +
                 " where Email = '" + Session["Admin"].ToString() + "'", con);
             DataSet ds2 = new DataSet();
@@ -77,13 +77,12 @@ namespace DataBase.User
 
             
             da = new SqlDataAdapter(
-                "Select p.Prod_Name, p.Prod_Price, p.Prod_Img, c.Quantity," +
-                " (p.Prod_Price * c.Quantity) as Total" +
-                " from Add_Products_tbl p INNER" +
-                " JOIN cart_tbl c ON" +
-                " p.Prod_Id = c.Cart_Prod_Id" +
-                " Where c.Cart_User_Id = '" + uid + "'" +
-                " ", con);
+                "Select o.Order_No as Cart_Id, p.Prod_Name, p.Prod_Price, p.Prod_Img," +
+                " o.Quantity, (p.Prod_Price * o.Quantity) as Total, o.Order_Date as AddedDate" +
+                " from Add_Products_tbl p" +
+                " INNER JOIN Order_tbl o ON p.Prod_Id = o.Order_Prod_Id" +
+                " Where o.Order_User_Id = '" + uid + "'" +
+                " ORDER BY o.Order_No DESC", con);
             ds = new DataSet();
             da.Fill(ds);
 
@@ -104,7 +103,7 @@ namespace DataBase.User
             decimal grandtotal = subtotal + delivery;
             lblBillGrandTotal.Text = "₹" + grandtotal.ToString("0.00");
 
-            // Summary card stats
+           
             int totalItems = ds.Tables[0].Rows.Count;
             lblTotalItems.Text = totalItems.ToString();
             lblGrandTotal.Text = "₹" + grandtotal.ToString("0.00");

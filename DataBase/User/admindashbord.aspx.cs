@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Configuration; // for connection string
-using System.Data; // for dataset
-using System.Data.SqlClient; // for connecting to sql server
+using System.Configuration; 
+using System.Data;
+using System.Data.SqlClient; 
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -69,9 +69,9 @@ namespace DataBase.Admin
             cmd = new SqlCommand("select count(*) from emp_tbl", con);
             lblEmployeeCount.Text = cmd.ExecuteScalar().ToString();
 
-            // Orders / Cart count
+            // Orders count
             getcon();
-            cmd = new SqlCommand("select count(*) from cart_tbl", con);
+            cmd = new SqlCommand("select count(distinct Order_No) from Order_tbl", con);
             lblOrderCount.Text = cmd.ExecuteScalar().ToString();
         }
 

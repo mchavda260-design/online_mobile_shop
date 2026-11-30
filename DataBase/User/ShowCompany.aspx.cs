@@ -8,9 +8,9 @@ using System.Configuration;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
 using System.IO;
- // for connection string
-using System.Data; // for dataset
-using System.Data.SqlClient; // for connecting to sql server
+ 
+using System.Data; 
+using System.Data.SqlClient; 
 
 namespace DataBase.User
 {

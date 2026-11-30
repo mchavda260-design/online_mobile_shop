@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ManageUsers.aspx.cs" Inherits="DataBase.Admin.ManageUsers" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Manageuser.aspx.cs" Inherits="DataBase.Admin.ManageUsers" %>
 
 <!DOCTYPE html>
 
